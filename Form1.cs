@@ -65,6 +65,7 @@ namespace MusicPlaylist_HND
         {
             //clear listbox
             lstViewSongs.Items.Clear();
+            lstViewSongs.FullRowSelect = true;
 
             //stop if no playlist is selected
             if (lstBoxPlaylist.SelectedIndex == -1)
@@ -80,7 +81,7 @@ namespace MusicPlaylist_HND
             {
                 Song song = Program.songData[songName];
 
-                ListViewItem item = new ListViewItem(song.Author);
+                ListViewItem item = new ListViewItem(song.Author) {Tag = song};
                 item.SubItems.Add(song.Name);
                 item.SubItems.Add(song.Duration.ToString());
                 lstViewSongs.Items.Add(item);
@@ -110,6 +111,17 @@ namespace MusicPlaylist_HND
 
             //show the updated playlists
             ShowPlaylists();
+        }
+
+        private void btnRemoveSong_Click(object sender, EventArgs e)
+        {
+            if (lstViewSongs.SelectedItems.Count > 0)
+            {
+                var currentPlaylist = Program.playlists[lstBoxPlaylist.SelectedIndex];
+                var selectedSong = (Song)lstViewSongs.SelectedItems[0].Tag;
+                currentPlaylist.Songs.Remove(selectedSong.Author);
+                lstViewSongs.SelectedItems[0].Remove();
+            }
         }
     }
 }
