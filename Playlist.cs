@@ -14,6 +14,8 @@ namespace MusicPlaylist_HND
 
         public HashSet<string> Songs;
 
+        public const int MaxFreeSongs = 100;
+
         public Playlist(string name, bool isPremium)
         {
             this.Name = name;
