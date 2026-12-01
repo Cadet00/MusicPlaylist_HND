@@ -239,6 +239,7 @@
             this.btnSavePlaylist.TabIndex = 5;
             this.btnSavePlaylist.Text = "Save as Playlist";
             this.btnSavePlaylist.UseVisualStyleBackColor = true;
+            this.btnSavePlaylist.Click += new System.EventHandler(this.btnSavePlaylist_Click);
             // 
             // textBox1
             // 

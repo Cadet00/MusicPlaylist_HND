@@ -12,6 +12,9 @@ namespace MusicPlaylist_HND
 {
     public partial class CombineForm : Form
     {
+
+        private HashSet<string> lastResult;
+
         public CombineForm()
         {
             InitializeComponent();
@@ -40,6 +43,18 @@ namespace MusicPlaylist_HND
             {
                 result.UnionWith(playlistB.Songs);
             }
+            else if(btnIntersect.Checked) 
+            {
+                result.IntersectWith(playlistB.Songs);
+            }
+            else if(btnExcept.Checked)
+            {
+                result.ExceptWith(playlistB.Songs);
+            }
+            else if (btnClear.Checked)
+            {
+                result.Clear();
+            }
 
             chkBoxEquals.Checked = playlistA.Songs.SetEquals(playlistB.Songs);
 
@@ -48,6 +63,7 @@ namespace MusicPlaylist_HND
             lstBoxResult.Items.Clear();
 
             ShowResult(result);
+            lastResult = result;
 
         }
         //show songs from reults in the listbox
@@ -82,6 +98,29 @@ namespace MusicPlaylist_HND
                 cmbBoxPlaylistA.Items.Add(Program.playlists[i].Name);
                 cmbBoxPlaylistB.Items.Add(Program.playlists[i].Name);
             }
+        }
+
+        private void btnSavePlaylist_Click(object sender, EventArgs e)
+        {
+            if (lastResult == null)
+            {
+                MessageBox.Show("Click Show Result First");
+                return;
+            }
+            if (textBox1.Text.Trim() == "")
+            {
+                MessageBox.Show("Please enter a name for the new playlist.");
+                return;
+            }
+
+            Playlist newPlaylist = new Playlist(textBox1.Text, false)
+            {
+                Songs = new HashSet<string>(lastResult)
+            };
+
+            Program.playlists[Program.playlistCount] = newPlaylist;
+            Program.playlistCount++;
+            MessageBox.Show($"Playlist saved as {newPlaylist}.");
         }
     }
 }
